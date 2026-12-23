@@ -1,0 +1,17 @@
+{
+  "name": "Compagno d'Impresa",
+  "short_name": "Impresa",
+  "description": "Compagno da tavolo per HeroQuest con i mazzi AxianQuest.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "categories": ["games", "utilities"],
+  "icons": [
+    { "src": "arte/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "arte/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"id":"barbaro","nome":"Barbaro","bp":8,"mp":2,"dd":2,"arma":"spada-larga","scuole":0,"ritratto":"barbaro"},
+  {"id":"nano","nome":"Nano","bp":7,"mp":3,"dd":2,"arma":"spada-corta","scuole":0,"disinnesca":true,"ritratto":"nano"},
+  {"id":"elfo","nome":"Elfo","bp":6,"mp":4,"dd":2,"arma":"spada-corta","scuole":1,"ritratto":"elfo"},
+  {"id":"mago","nome":"Mago","bp":4,"mp":6,"dd":2,"arma":"pugnale","scuole":3,"ritratto":"mago"},
+  {"id":"altro","nome":"Eroe su misura","bp":6,"mp":3,"dd":2,"arma":"spada-corta","scuole":0,"ritratto":"eroe"}
+]

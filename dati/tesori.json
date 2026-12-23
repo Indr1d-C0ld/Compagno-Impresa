@@ -1,0 +1,20 @@
+{
+  "pozioni": [
+    {"id":"guarigione","nome":"Pozione di guarigione","nota":"Recupera un dado di Punti Corpo.","effetti":[{"t":"bp","dado":"1d6"}]},
+    {"id":"forza","nome":"Pozione di forza","nota":"+2 dadi al prossimo attacco.","effetti":[{"t":"mod","cosa":"ad","v":2,"durata":"attacco"}]},
+    {"id":"difesa","nome":"Pozione di difesa","nota":"+2 dadi alla prossima difesa.","effetti":[{"t":"mod","cosa":"dd","v":2,"durata":"difesa"}]},
+    {"id":"eroica","nome":"Intruglio eroico","nota":"In questo turno due attacchi invece di uno.","effetti":[{"t":"doppio"}]}
+  ],
+  "artefatti": [
+    {"id":"flagello-orchi","nome":"Flagello degli orchi","tipo":"arma","dadi":2,"vietato":["mago"],"nota":"Contro un orco si attacca due volte."},
+    {"id":"lama-spirito","nome":"Lama dello spirito","tipo":"arma","dadi":3,"controNonMorti":1,"vietato":["mago"],"nota":"4 dadi contro scheletri, zombie e mummie."},
+    {"id":"armatura-borin","nome":"Armatura di Borin","tipo":"armatura","posto":"corpo","dd":2,"vietato":["mago"],"nota":"Si difende con 4 dadi, senza rallentare."},
+    {"id":"mantello-mago","nome":"Mantello del mago","tipo":"armatura","posto":"mantello","dd":1,"solo":["mago"],"nota":"+1 dado difesa."},
+    {"id":"bastone-mago","nome":"Bastone del mago","tipo":"arma","dadi":2,"diagonale":true,"dueMani":true,"solo":["mago"],"nota":"Colpisce anche in diagonale."},
+    {"id":"talismano","nome":"Talismano del sapere","tipo":"artefatto","mpMax":1,"nota":"+1 Punto Mente finché lo si porta."},
+    {"id":"elisir","nome":"Elisir di vita","tipo":"artefatto","nota":"Riporta in vita un eroe con tutti i Punti Corpo e Mente. Una volta."},
+    {"id":"anello-ritorno","nome":"Anello del ritorno","tipo":"artefatto","nota":"Riporta all'inizio tutti gli eroi in vista. Una volta."},
+    {"id":"anello-magico","nome":"Anello degli incantesimi","tipo":"artefatto","nota":"Un incantesimo scelto a inizio impresa si lancia due volte."},
+    {"id":"bacchetta","nome":"Bacchetta magica","tipo":"artefatto","nota":"Due incantesimi diversi nello stesso turno."}
+  ]
+}

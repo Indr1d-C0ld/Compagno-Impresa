@@ -1,0 +1,31 @@
+{
+  "name": "compagno-impresa",
+  "version": "2.0.1",
+  "description": "Compagno da tavolo per HeroQuest con le espansioni AxianQuest: guida al turno, mostri, combattimento, mobilio, eventi e campagna.",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5188",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5189",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "arte": "python3 arte/genera.py",
+    "foto": "node docs/scatta.mjs",
+    "controllo": "node docs/controlla.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jacquard-24": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

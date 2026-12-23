@@ -1,0 +1,10 @@
+<resources>
+  <!-- Il nero della tavolozza, così l'avvio non lampeggia di bianco. -->
+  <color name="nero">#04040c</color>
+  <style name="Tema" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/nero</item>
+    <item name="android:colorBackground">@color/nero</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+  </style>
+</resources>

@@ -1,0 +1,18 @@
+[
+  {"scuola":"fuoco","nome":"Fuoco","carte":[
+    {"id":"palla-fuoco","nome":"Palla di fuoco","en":"Ball of Flame","bersaglio":"mostro","tipo":"danno","danno":2,"dadi":2,"nota":"2 ferite a un mostro in vista. Il mostro tira 2 dadi: ogni 5 o 6 ne toglie una."},
+    {"id":"ira-fuoco","nome":"Ira di fuoco","en":"Fire of Wrath","bersaglio":"mostro","tipo":"danno","danno":1,"dadi":1,"nota":"1 ferita a un mostro ovunque sul tabellone, salvo che tiri 5 o 6."},
+    {"id":"coraggio","nome":"Coraggio","en":"Courage","bersaglio":"eroe","tipo":"mod","mod":{"cosa":"ad","v":2,"durata":"attacco"},"nota":"+2 dadi al prossimo attacco dell'eroe scelto. Svanisce se non vede più mostri."}]},
+  {"scuola":"acqua","nome":"Acqua","carte":[
+    {"id":"acqua-guarigione","nome":"Acqua di guarigione","en":"Water of Healing","bersaglio":"eroe","tipo":"cura","cura":4,"nota":"Un eroe recupera fino a 4 Punti Corpo."},
+    {"id":"sonno","nome":"Sonno","en":"Sleep","bersaglio":"mostro","tipo":"sonno","nota":"Il mostro resiste con un 6 su un dado per ogni Punto Mente. Se dorme non si muove, non attacca e non si difende. Inutile su chi ha Mente 0."},
+    {"id":"velo-nebbia","nome":"Velo di nebbia","en":"Veil of Mist","bersaglio":"eroe","tipo":"nota","nota":"Nel prossimo movimento l'eroe passa attraverso le caselle dei mostri."}]},
+  {"scuola":"terra","nome":"Terra","carte":[
+    {"id":"guarigione-corpo","nome":"Guarigione del corpo","en":"Heal Body","bersaglio":"eroe","tipo":"cura","cura":4,"nota":"Un eroe recupera fino a 4 Punti Corpo."},
+    {"id":"attraversa-roccia","nome":"Attraversa la roccia","en":"Pass Through Rock","bersaglio":"eroe","tipo":"nota","nota":"Nel prossimo movimento l'eroe attraversa i muri. Attenti a non fermarsi nella pietra piena."},
+    {"id":"pelle-roccia","nome":"Pelle di roccia","en":"Rock Skin","bersaglio":"eroe","tipo":"mod","mod":{"cosa":"dd","v":2,"durata":"ferita"},"nota":"+2 dadi difesa finché l'eroe non perde un Punto Corpo."}]},
+  {"scuola":"aria","nome":"Aria","carte":[
+    {"id":"genio","nome":"Genio","en":"Genie","bersaglio":"mostro","tipo":"attacco","dadi":5,"nota":"Attacca un mostro in vista con 5 dadi, oppure apre una porta qualsiasi."},
+    {"id":"vento-rapido","nome":"Vento rapido","en":"Swift Wind","bersaglio":"eroe","tipo":"vento","nota":"Nel prossimo movimento l'eroe tira il doppio dei dadi."},
+    {"id":"tempesta","nome":"Tempesta","en":"Tempest","bersaglio":"mostro","tipo":"salta","nota":"Un mostro perde il suo prossimo turno."}]}
+]

@@ -1,0 +1,3 @@
+# Il codice nostro si compila appena possibile: interpretato, il disegno a pixel pesa.
+HSPLarmy/dns/timrouter/compagno/**->**(**)**
+Larmy/dns/timrouter/compagno/**;

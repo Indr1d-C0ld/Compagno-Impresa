@@ -1,0 +1,17 @@
+[
+  {"id":"pugnale","nome":"Pugnale","tipo":"arma","costo":25,"dadi":1,"lancio":true,"nota":"Si può lanciare a un mostro in vista, ma così si perde."},
+  {"id":"bastone","nome":"Bastone","tipo":"arma","costo":100,"dadi":1,"diagonale":true,"dueMani":true,"nota":"Colpisce anche in diagonale. A due mani: niente scudo."},
+  {"id":"spada-corta","nome":"Spada corta","tipo":"arma","costo":150,"dadi":2,"vietato":["mago"],"nota":"Colpisce le caselle adiacenti."},
+  {"id":"accetta","nome":"Accetta","tipo":"arma","costo":200,"dadi":2,"lancio":true,"vietato":["mago"],"confermare":true,"nota":"Si può lanciare, ma così si perde."},
+  {"id":"spada-larga","nome":"Spada larga","tipo":"arma","costo":250,"dadi":3,"vietato":["mago"],"nota":"Colpisce le caselle adiacenti."},
+  {"id":"spada-lunga","nome":"Spada lunga","tipo":"arma","costo":350,"dadi":3,"diagonale":true,"vietato":["mago"],"nota":"Colpisce anche in diagonale."},
+  {"id":"balestra","nome":"Balestra","tipo":"arma","costo":350,"dadi":3,"distanza":true,"vietato":["mago"],"nota":"Colpisce chi vedi, ma non chi ti è adiacente."},
+  {"id":"ascia","nome":"Ascia da battaglia","tipo":"arma","costo":450,"dadi":4,"dueMani":true,"vietato":["mago"],"nota":"A due mani: niente scudo."},
+  {"id":"elmo","nome":"Elmo","tipo":"armatura","posto":"testa","costo":125,"dd":1,"vietato":["mago"],"nota":"+1 dado difesa."},
+  {"id":"scudo","nome":"Scudo","tipo":"armatura","posto":"scudo","costo":150,"dd":1,"vietato":["mago"],"nota":"+1 dado difesa. Non con armi a due mani."},
+  {"id":"bracciali","nome":"Bracciali","tipo":"armatura","posto":"braccia","costo":200,"dd":1,"confermare":true,"nota":"+1 dado difesa."},
+  {"id":"mantello","nome":"Mantello di protezione","tipo":"armatura","posto":"mantello","costo":350,"dd":1,"solo":["mago"],"confermare":true,"nota":"+1 dado difesa. Solo per il Mago."},
+  {"id":"cotta","nome":"Cotta di maglia","tipo":"armatura","posto":"corpo","costo":500,"dd":1,"vietato":["mago"],"nota":"+1 dado difesa."},
+  {"id":"piastre","nome":"Armatura a piastre","tipo":"armatura","posto":"corpo","costo":850,"dd":2,"movMax":1,"vietato":["mago"],"nota":"+2 dadi difesa, ma si muove con un solo dado."},
+  {"id":"attrezzi","nome":"Borsa degli attrezzi","tipo":"attrezzo","costo":250,"nota":"Permette di disinnescare le trappole: un teschio la fa scattare."}
+]

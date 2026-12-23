@@ -1,0 +1,599 @@
+{
+ "cibo": {
+  "nome": "Mangiare",
+  "dado": "1d6",
+  "esiti": [
+   {
+    "da": 1,
+    "a": 2,
+    "testo": "Andato a male.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 3,
+    "a": 3,
+    "testo": "Normale, nessun effetto."
+   },
+   {
+    "da": 4,
+    "a": 6,
+    "testo": "Ottimo!",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "zuppa": {
+  "nome": "Zuppa mistica",
+  "dado": "1d6",
+  "bonus": {
+   "elfo": 1,
+   "mago": 1
+  },
+  "ripetibile": true,
+  "esiti": [
+   {
+    "da": 1,
+    "a": 2,
+    "testo": "Pesante.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 3,
+    "a": 4,
+    "testo": "La mente si apre, lo stomaco no.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": 1
+     },
+     {
+      "t": "bp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 9,
+    "testo": "La mente si schiarisce.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "sidro": {
+  "nome": "Sidro",
+  "dado": "1d6",
+  "bonus": {
+   "barbaro": 1,
+   "nano": 1
+  },
+  "ripetibile": true,
+  "esiti": [
+   {
+    "da": 1,
+    "a": 2,
+    "testo": "Dà alla testa.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 3,
+    "a": 4,
+    "testo": "Scalda, ma dà alla testa.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": 1
+     },
+     {
+      "t": "mp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 9,
+    "testo": "Scalda il cuore.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "acqua": {
+  "nome": "Bere l'acqua",
+  "dado": "2d6",
+  "esiti": [
+   {
+    "da": 2,
+    "a": 4,
+    "testo": "Acqua infetta.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 5,
+    "testo": "Acqua maledetta.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 6,
+    "a": 6,
+    "testo": "Fresca, nient'altro."
+   },
+   {
+    "da": 7,
+    "a": 9,
+    "testo": "Acqua benedetta.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": 1
+     },
+     {
+      "t": "mp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 10,
+    "a": 10,
+    "testo": "La tabella in nostro possesso salta il 10. Guardate la vostra carta; probabilmente vale come 7-9.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": 1
+     },
+     {
+      "t": "mp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 11,
+    "a": 12,
+    "testo": "Acqua miracolosa!",
+    "effetti": [
+     {
+      "t": "tutto"
+     }
+    ]
+   }
+  ]
+ },
+ "funghi": {
+  "nome": "Assaggiare i funghi",
+  "dado": "2d6",
+  "esiti": [
+   {
+    "da": 2,
+    "a": 3,
+    "testo": "Follia: per un turno l'eroe è fuori controllo, poi perde 1 Mente.",
+    "effetti": [
+     {
+      "t": "cond",
+      "id": "dominato"
+     },
+     {
+      "t": "mp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 4,
+    "a": 4,
+    "testo": "Debolezza (minimo 1 dado).",
+    "effetti": [
+     {
+      "t": "mod",
+      "cosa": "ad",
+      "v": -1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 5,
+    "testo": "Allucinazioni, ma torna un incantesimo.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": -1
+     },
+     {
+      "t": "magia",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 6,
+    "a": 6,
+    "testo": "Tossici.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 7,
+    "a": 7,
+    "testo": "Nessun effetto."
+   },
+   {
+    "da": 8,
+    "a": 9,
+    "testo": "Corroboranti.",
+    "effetti": [
+     {
+      "t": "mod",
+      "cosa": "ad",
+      "v": 1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 10,
+    "a": 10,
+    "testo": "Curativi.",
+    "effetti": [
+     {
+      "t": "tutto"
+     }
+    ]
+   },
+   {
+    "da": 11,
+    "a": 12,
+    "testo": "Magici: tornano tanti incantesimi quanto segna un dado.",
+    "effetti": [
+     {
+      "t": "magia",
+      "dado": "1d6"
+     }
+    ]
+   }
+  ]
+ },
+ "pozione": {
+  "nome": "Pozione senza etichetta",
+  "dado": "2d6",
+  "esiti": [
+   {
+    "da": 2,
+    "a": 3,
+    "testo": "Elisir della follia: per un turno l'eroe è fuori controllo.",
+    "effetti": [
+     {
+      "t": "cond",
+      "id": "dominato"
+     }
+    ]
+   },
+   {
+    "da": 4,
+    "a": 4,
+    "testo": "Sprigiona un gas tossico.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1,
+      "chi": "stanza"
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 5,
+    "testo": "Paralisi (minimo 1 dado).",
+    "effetti": [
+     {
+      "t": "mod",
+      "cosa": "mov",
+      "v": -1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 6,
+    "a": 6,
+    "testo": "Veleno.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     }
+    ]
+   },
+   {
+    "da": 7,
+    "a": 7,
+    "testo": "Balsamo.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": 1
+     },
+     {
+      "t": "mp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 8,
+    "a": 8,
+    "testo": "Mistura della velocità.",
+    "effetti": [
+     {
+      "t": "mod",
+      "cosa": "mov",
+      "v": 1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 9,
+    "a": 9,
+    "testo": "Rinvigorente.",
+    "effetti": [
+     {
+      "t": "mod",
+      "cosa": "ad",
+      "v": 1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 10,
+    "a": 11,
+    "testo": "Elisir dell'energia.",
+    "effetti": [
+     {
+      "t": "tutto"
+     }
+    ]
+   },
+   {
+    "da": 12,
+    "a": 12,
+    "testo": "Elisir dell'alchimista: un dado decide il dono.",
+    "effetti": [
+     {
+      "t": "bivio",
+      "dado": "1d6",
+      "min": 4,
+      "sotto": {
+       "t": "max",
+       "cosa": "bp",
+       "v": 1
+      },
+      "sopra": {
+       "t": "max",
+       "cosa": "mp",
+       "v": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fungo-evento": {
+  "nome": "Fungo misterioso",
+  "dado": "1d6",
+  "esiti": [
+   {
+    "da": 1,
+    "a": 1,
+    "testo": "Terribile, ma torna un incantesimo.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": -1
+     },
+     {
+      "t": "bp",
+      "v": -1
+     },
+     {
+      "t": "magia",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 2,
+    "a": 2,
+    "testo": "Amaro.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     },
+     {
+      "t": "mp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 3,
+    "a": 3,
+    "testo": "Stordente.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": -1
+     },
+     {
+      "t": "bp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 4,
+    "a": 4,
+    "testo": "Gustoso.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": 1
+     },
+     {
+      "t": "bp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 5,
+    "testo": "Rigenerante.",
+    "effetti": [
+     {
+      "t": "tutto"
+     }
+    ]
+   },
+   {
+    "da": 6,
+    "a": 6,
+    "testo": "Illuminante.",
+    "effetti": [
+     {
+      "t": "max",
+      "cosa": "mp",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ },
+ "pozione-evento": {
+  "nome": "Pozione misteriosa",
+  "dado": "1d6",
+  "esiti": [
+   {
+    "da": 1,
+    "a": 1,
+    "testo": "Brucia, ma dà forza.",
+    "effetti": [
+     {
+      "t": "bp",
+      "v": -1
+     },
+     {
+      "t": "mod",
+      "cosa": "ad",
+      "v": 1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 2,
+    "a": 2,
+    "testo": "Nessun effetto."
+   },
+   {
+    "da": 3,
+    "a": 3,
+    "testo": "Rinfrancante.",
+    "effetti": [
+     {
+      "t": "mp",
+      "v": 1
+     },
+     {
+      "t": "bp",
+      "v": 1
+     }
+    ]
+   },
+   {
+    "da": 4,
+    "a": 4,
+    "testo": "Mette le ali ai piedi.",
+    "effetti": [
+     {
+      "t": "mod",
+      "cosa": "mov",
+      "v": 1,
+      "durata": "impresa"
+     }
+    ]
+   },
+   {
+    "da": 5,
+    "a": 5,
+    "testo": "Rigenerante.",
+    "effetti": [
+     {
+      "t": "tutto"
+     }
+    ]
+   },
+   {
+    "da": 6,
+    "a": 6,
+    "testo": "Fortificante.",
+    "effetti": [
+     {
+      "t": "max",
+      "cosa": "bp",
+      "v": 1
+     }
+    ]
+   }
+  ]
+ }
+}

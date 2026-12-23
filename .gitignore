@@ -1,0 +1,7 @@
+node_modules/
+dist/
+__pycache__/
+.claude/
+
+# Il prototipo di partenza, con i PDF dei mazzi: materiale di altri, non si pubblica.
+pre_assets/

@@ -1,0 +1,361 @@
+@import "./tavolozza.css";
+
+@font-face { font-family: "Compagno"; font-weight: 400; font-display: block; src: url(./caratteri/compagno.woff2) format("woff2"); }
+@font-face { font-family: "Compagno"; font-weight: 700; font-display: block; src: url(./caratteri/compagno-grasso.woff2) format("woff2"); }
+@font-face { font-family: "Compagno Voce"; font-display: block; src: url(./caratteri/compagno-voce.woff2) format("woff2"); }
+
+/*
+  Uno schermo VGA: 1rem = 10 pixel del disegno (li misura griglia.ts), solo colori della tavolozza,
+  niente trasparenze, niente sfumature continue. Ciò che è spento si copre con un retino a scacchi.
+*/
+:root {
+  --testo: var(--osso-13);
+  --tenue: var(--ferro-10);
+  --inchiostro: var(--bruno-2);
+  --inchiostro-2: var(--bruno-6);
+  --sangue: var(--rosso-6);
+  --nero: var(--ferro-0);
+  --gotico: 4.3rem/3.2rem "Jacquard 24", serif;
+  --voce: 1.4rem/1.5rem "Compagno Voce", monospace;
+  --corpo: 1.1rem/1.3rem "Compagno", monospace;
+  --secco: 700 1.1rem/1.1rem "Compagno", monospace;
+  --alto: 2.8rem;
+  font-size: 20px;
+  color-scheme: dark;
+}
+:root[data-forma~="largo"] { --alto: 2.3rem; }
+* { box-sizing: border-box; }
+html { background: var(--nero); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--testo); font: var(--corpo); font-kerning: none; font-variant-ligatures: none; font-synthesis: none; -webkit-font-smoothing: none;
+  background: url(/arte/fondi/muro.png) 0 0 / 12.8rem; image-rendering: pixelated; overscroll-behavior-y: none;
+}
+.px { image-rendering: pixelated; display: inline-block; flex: none; vertical-align: middle; user-select: none; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font: var(--voce); text-wrap: balance; }
+h3, strong { font: var(--secco); }
+p { text-wrap: pretty; }
+small { font-size: inherit; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: inherit; text-align: start; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: .2rem solid var(--gelo-12); outline-offset: .1rem; }
+a { color: var(--gelo-12); }
+/* Ciò che sta al centro è largo un numero pari di pixel: così il margine non è mai mezzo pixel. */
+.tasto > span, .linguetta > span, .eroe .nome, .eroe .punti, .eroe > .riga, .catalogo button > span, .scontro > div > *, .passo output > span, .resto output > span, .mezzo, .esito { width: calc-size(fit-content, round(up, size, .2rem)); }
+.mezzo, .esito { margin-inline: auto; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (pointer: fine) { html { cursor: url(/arte/cursore.png) 2 2, default; } input, textarea { cursor: text; } }
+
+/* Titoli in lettere d'oro: quattro toni della stessa scala, uno sotto l'altro, riga per riga. */
+.pannello > header h2, .foglio header h2, .testata h1, .voci-regole h3 {
+  color: transparent; background: repeating-linear-gradient(var(--oro-15) 0 .4rem, var(--oro-13) .4rem .7rem, var(--oro-11) .7rem 1rem, var(--oro-9) 1rem 1.5rem) 0 0 / 100% 1.5rem;
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 .1rem 0 var(--nero));
+}
+.voci-regole h3 { background-size: 100% 1.1rem; background-image: linear-gradient(var(--oro-15) 0 .4rem, var(--oro-13) .4rem .6rem, var(--oro-11) .6rem); }
+
+/* ---- Tasti ---- */
+.tasto {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: var(--alto); padding: 0 .3rem .1rem; text-align: left;
+  font: var(--secco); color: var(--osso-14); background: none; text-shadow: .1rem .1rem 0 var(--grigio-1);
+  border: .4rem solid transparent; border-image: url(/arte/fondi/tasto.png) 4 fill / .4rem repeat; image-rendering: pixelated;
+}
+.tasto:active:not(:disabled), .tasto[aria-pressed="true"] { border-image-source: url(/arte/fondi/tasto-giu.png); padding: .1rem .3rem 0; }
+.tasto[aria-pressed="true"] { color: var(--oro-13); }
+.tasto.oro { color: var(--bruno-1); text-shadow: .1rem .1rem 0 var(--oro-12); border-image-source: url(/arte/fondi/tasto-oro.png); }
+.tasto.oro:active:not(:disabled) { border-image-source: url(/arte/fondi/tasto-oro-giu.png); text-shadow: none; }
+.tasto.rosso { text-shadow: .1rem .1rem 0 var(--rosso-1); border-image-source: url(/arte/fondi/tasto-rosso.png); }
+.tasto.rosso:active:not(:disabled) { border-image-source: url(/arte/fondi/tasto-rosso-giu.png); }
+.tasto.piatto { border-image-source: none; } /* non `border-image: none`: il compressore della build lo svuota */
+.tasto.piccolo { min-width: var(--alto); padding-inline: .1rem; }
+.tasto.largo { width: 100%; }
+.tasto.tasto small { display: block; font: 400 1.1rem/1.1rem "Compagno", monospace; color: var(--osso-11); }
+.tasto.oro small { color: var(--bruno-2); }
+.tasto > span { min-width: 0; }
+/* Spento alla maniera del DOS: una griglia di pixel neri sopra il disegno. */
+.tasto:disabled::after, .velo::after { content: ""; position: absolute; inset: -.4rem; background: url(/arte/fondi/velo.png) 0 0 / .2rem; image-rendering: pixelated; pointer-events: none; }
+.tasto:disabled { color: var(--osso-11); }
+.tasto:disabled > span { position: relative; z-index: 1; }
+.tasto.tasto:disabled small { color: var(--osso-9); }
+@media (hover: hover) { .tasto:hover:not(:disabled, .oro, [aria-pressed="true"]) { color: var(--oro-15); } .linguetta:hover:not(:disabled) { color: var(--osso-14); } }
+.velo { position: relative; }
+.velo::after { inset: 0; }
+.filo { background: none; border: 0; padding: .3rem; font: var(--corpo); text-decoration: underline; text-decoration-thickness: .1rem; text-underline-offset: .2rem; min-height: var(--alto); color: inherit; }
+.riga { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.griglia { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); }
+.pila { display: flex; flex-direction: column; gap: .7rem; }
+.stretta { gap: .4rem; }
+
+/* ---- Pannelli ---- */
+.pannello { border: .7rem solid transparent; border-image: url(/arte/fondi/cornice.png) 8 fill / .8rem repeat; padding: .3rem .4rem .4rem; image-rendering: pixelated; min-width: 0; }
+.pannello.oro { border-image-source: url(/arte/fondi/cornice-oro.png); }
+.pannello > header { display: flex; align-items: center; gap: .4rem; margin: 0 -.2rem .5rem; padding: 0 .2rem .4rem; background: url(/arte/fondi/rigo.png) 0 100% / 1.6rem repeat-x; }
+.pannello > header h2 { flex: 1; min-width: 0; }
+.carta {
+  color: var(--inchiostro); border: 1rem solid transparent; border-image: url(/arte/fondi/pergamena.png) 12 fill / 1.2rem repeat; padding: .1rem; image-rendering: pixelated; min-width: 0;
+}
+.carta h1, .carta h2, .carta h3 { color: var(--sangue); }
+.carta small, .carta .tenue { color: var(--inchiostro-2); }
+.tenue { color: var(--tenue); }
+.carta hr { border: 0; height: .2rem; margin: 0; background: url(/arte/fondi/rigo-carta.png) 0 0 / 1.6rem repeat-x; }
+.carta .filo { color: var(--inchiostro); }
+.avviso { display: flex; gap: .4rem; align-items: flex-start; padding: .4rem .5rem; color: var(--osso-14); background: var(--rosso-2); border: .1rem solid var(--rosso-7); box-shadow: 0 0 0 .1rem var(--nero); }
+.avviso.bene { background: var(--verde-2); border-color: var(--verde-7); }
+.carta .avviso small, .carta .avviso h2, .carta .avviso h3, .carta .avviso .filo { color: inherit; }
+
+/* ---- Moduli ---- */
+.campo { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.campo > span, .scelta > .nome { font: var(--secco); }
+.campo input, .campo textarea, select, .quanto {
+  width: 100%; min-height: var(--alto); padding: .2rem .3rem; border-radius: 0; background: none; color: var(--testo); font: var(--corpo); appearance: none;
+  border: .4rem solid transparent; border-image: url(/arte/fondi/incavo.png) 4 fill / .4rem repeat; image-rendering: pixelated; caret-color: var(--oro-13); caret-shape: block;
+}
+.campo input:focus, .campo textarea:focus, select:focus, .quanto:focus { border-image-source: url(/arte/fondi/incavo-oro.png); outline: none; }
+.campo ::placeholder, .quanto::placeholder { color: var(--ferro-8); opacity: 1; }
+option { background: var(--ferro-1); color: var(--testo); }
+.scelta { display: flex; flex-direction: column; gap: .2rem; }
+.scelta > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .2rem; }
+.spunta { display: flex; gap: .5rem; align-items: center; min-height: var(--alto); }
+.spunta input { position: absolute; opacity: 0; }
+.spunta .casella { width: 2rem; height: 2rem; flex: none; display: grid; place-items: center; border: .2rem solid transparent; border-image: url(/arte/fondi/incavo.png) 4 fill / .4rem repeat; image-rendering: pixelated; }
+.spunta input:focus-visible + .casella { outline: .2rem solid var(--gelo-12); outline-offset: .1rem; }
+.spunta small { display: block; color: var(--tenue); }
+.passo { display: flex; align-items: center; gap: .3rem; }
+.passo .nome { flex: 1; font: var(--secco); }
+.passo .tasto { font: var(--voce); }
+.passo output { min-width: 1.8rem; display: flex; justify-content: center; font: var(--voce); }
+.quanto { width: 6rem; }
+
+/* ---- Dadi ---- */
+.tiro { display: flex; flex-wrap: wrap; gap: .2rem .4rem; align-items: center; min-height: 2.8rem; }
+.tiro .largo { flex: 1; width: auto; }
+.tiro.mano { flex-direction: column; align-items: flex-start; gap: .3rem; }
+.conta { display: flex; flex-wrap: wrap; gap: .2rem; }
+.conta button { position: relative; background: none; border: 0; padding: .2rem; min-width: 2.8rem; min-height: 2.8rem; }
+.conta button:active { background: var(--nero); }
+.conta b { position: absolute; right: 0; bottom: 0; min-width: 1.1rem; padding: .1rem 0 0; font: var(--secco); background: var(--nero); color: var(--oro-14); }
+.somme { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.8rem, 1fr)); gap: .2rem; width: 100%; }
+.facce { display: inline-flex; flex-wrap: wrap; gap: .2rem; }
+
+/* ---- Segnapunti ---- */
+.segni { display: inline-flex; align-items: center; gap: .3rem; }
+.segni b { font: var(--voce); min-width: .7rem; text-align: right; }
+.segni.cuore b { color: var(--rosso-12); }
+.segni.goccia b { color: var(--blu-12); }
+.segni .fila { display: flex; flex-wrap: wrap; gap: .1rem; max-width: 4.8rem; }
+.pedina { display: inline-block; width: .8rem; height: .8rem; border: .1rem solid var(--nero); box-shadow: inset .1rem .1rem 0 var(--grigio-14); }
+.p1 { background: var(--rosso-8); } .p2 { background: var(--blu-8); } .p3 { background: var(--verde-9); } .p4 { background: var(--oro-11); } .p5 { background: var(--viola-9); }
+.gettone { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .4rem .1rem; font: var(--secco); background: var(--ferro-1); color: var(--testo); border: .1rem solid var(--ferro-6); box-shadow: 0 0 0 .1rem var(--nero); }
+.gettone.male { color: var(--rosso-14); border-color: var(--rosso-7); }
+.gettone.bene { color: var(--verde-14); border-color: var(--verde-6); }
+.gettone button { background: none; border: 0; padding: 0 0 0 .3rem; font: inherit; }
+
+/* ---- Finestre ---- */
+.foglio { padding: 0; border: 0; background: none; color: inherit; width: min(36rem, 100vw); max-width: none; max-height: none; margin: auto max(0rem, round(down, (100% - 36rem) / 2, .1rem)); }
+.foglio::backdrop { background: url(/arte/fondi/velo.png) 0 0 / .2rem; image-rendering: pixelated; }
+.foglio .dentro { display: flex; flex-direction: column; max-height: min(90dvh, 48rem); border: .7rem solid transparent; border-image: url(/arte/fondi/cornice-oro.png) 8 fill / .8rem repeat; image-rendering: pixelated; }
+.foglio header { display: flex; align-items: center; gap: .4rem; padding: 0 .1rem .2rem .4rem; background: url(/arte/fondi/rigo.png) 0 100% / 1.6rem repeat-x; }
+.foglio header h2 { flex: 1; min-width: 0; }
+.foglio .corpo { overflow-y: auto; overscroll-behavior: contain; padding: .5rem .5rem .6rem; display: flex; flex-direction: column; gap: .7rem; }
+.foglio .corpo, .lato { scrollbar-width: thin; scrollbar-color: var(--oro-7) var(--ferro-1); }
+
+/* ---- Soglia ---- */
+.soglia { --riga: 48rem; display: flex; flex-direction: column; width: min(var(--riga), round(down, 100%, .2rem)); margin-left: max(0rem, round(down, (100% - var(--riga)) / 2, .1rem)); padding-bottom: 1.6rem; }
+.quadro { position: relative; height: 17.6rem; overflow: hidden; background: var(--nero); border-bottom: .2rem solid var(--oro-7); box-shadow: 0 .1rem 0 var(--nero); }
+.quadro canvas { position: absolute; left: 50%; bottom: 0; width: 32rem; height: 20rem; margin-left: -16rem; image-rendering: pixelated; }
+.titolo { position: relative; z-index: 1; display: flex; justify-content: center; }
+.titolo h1 { line-height: 0; }
+.soglia .insegna { width: 16.7rem; height: 6.7rem; image-rendering: pixelated; }
+.soglia .griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.soglia .griglia .tasto { justify-content: flex-start; }
+.soglia .nota { padding: .7rem .5rem 0; }
+.soglia .menu { display: flex; flex-direction: column; gap: .5rem; padding: .7rem .5rem 0; min-width: 0; }
+.salvata { display: flex; gap: .4rem; align-items: center; width: 100%; text-align: left; background: none; border: 0; padding: .2rem 0; }
+.salvata .facce { flex: none; gap: 0; max-width: 4.8rem; }
+.salvata .nomi { flex: 1; min-width: 0; }
+.salvata strong { display: block; color: var(--oro-13); overflow-wrap: anywhere; }
+.salvata small { display: block; }
+[data-forma~="stretto"] .soglia .titolo { margin: .4rem 0 -3.4rem; }
+[data-forma~="largo"] .soglia {
+  display: grid; grid-template-columns: 32.8rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 .4rem; align-content: center; min-height: 100dvh; padding: .4rem 0; --riga: 50.4rem;
+  .quadro { grid-row: 1 / span 2; width: 32.8rem; height: 20.8rem; align-self: start; border: .4rem solid transparent; border-image: url(/arte/fondi/incavo-oro.png) 4 / .4rem repeat; box-shadow: none; image-rendering: pixelated; }
+  .titolo { justify-content: flex-end; }
+  .nota { grid-area: 3 / 1; padding: .3rem .4rem 0; }
+  .menu { grid-area: 2 / 2 / span 2; padding: .3rem .4rem 0 0; gap: .3rem; }
+  .griglia { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+/* ---- Tavolo ---- */
+.tavolo { min-height: 100dvh; display: flex; flex-direction: column; }
+.tavolo > .corpo { flex: 1; }
+.testata, .strumenti { border: .4rem solid transparent; border-inline: 0; border-image: url(/arte/fondi/barra.png) 4 fill / .4rem repeat; image-rendering: pixelated; }
+.testata { display: flex; align-items: center; gap: .3rem; padding: env(safe-area-inset-top) .3rem 0 .6rem; }
+.testata .dove { flex: 1; min-width: 0; }
+.testata h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.testata .dove small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tenue); }
+.colonne { width: round(down, 100%, .2rem); display: grid; gap: .6rem; padding: .6rem .5rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.lato { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.strumenti { position: sticky; bottom: 0; z-index: 5; display: flex; gap: .2rem; padding: 0 .3rem env(safe-area-inset-bottom); }
+.strumenti button { flex: 1; min-width: 0; }
+.linguetta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; padding: .1rem 0; min-height: 3.2rem; background: none; border: 0; font: var(--corpo); line-height: 1.1rem; color: var(--ferro-11); image-rendering: pixelated; }
+.linguetta[aria-current="true"] { color: var(--oro-14); border: .4rem solid transparent; padding: 0; margin: 0; border-image: url(/arte/fondi/incavo-oro.png) 4 fill / .4rem repeat; }
+.linguetta:disabled { color: var(--ferro-6); }
+.linguetta small { max-width: 24rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tenue); }
+.strumenti .conto { position: absolute; top: .1rem; left: calc(50% + .4rem); min-width: .9rem; padding: .1rem .2rem 0; font: var(--secco); background: var(--rosso-7); color: var(--osso-15); border: .1rem solid var(--nero); }
+
+.compagnia { display: grid; gap: .4rem; } /* spazi pari: al centro non avanza mai mezzo pixel */
+.eroe {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 0 0 .1rem; background: none; min-width: 0;
+  border: .4rem solid transparent; border-image: url(/arte/fondi/incavo.png) 4 fill / .4rem repeat; image-rendering: pixelated;
+}
+.eroe.tocca { border-image-source: url(/arte/fondi/incavo-oro.png); }
+.eroe.tocca .nome { color: var(--oro-14); }
+.eroe.giu .nome { color: var(--ferro-8); }
+.eroe .nome { font: var(--secco); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-top: .1rem; }
+.eroe .segni .fila { display: none; }
+.eroe .punti { display: flex; gap: .4rem; }
+.eroe .punti .segni { gap: .1rem; }
+.eroe .punti .segni b { font: var(--secco); }
+.eroe .punti .segni::before { content: ""; width: .7rem; height: .7rem; background: url(/arte/segni/cuore-pieno.png) 0 0 / .7rem; }
+.eroe .punti .goccia::before { background-image: url(/arte/segni/goccia-pieno.png); }
+.eroe .pedina { position: absolute; top: 0; left: 0; }
+
+.sotto { margin-top: .5rem; }
+.cresce { flex: 1 1 4rem; }
+.lunga { max-height: 18rem; overflow-y: auto; }
+.volto { display: block; line-height: 0; }
+
+/* I ritratti stanno in una nicchia illuminata dalla torcia, con un filo d'oro. */
+.capo > .px, .scontro .volto { background: url(/arte/fondi/nicchia.png) 50% 50% / 6.4rem; box-sizing: content-box; border: .4rem solid transparent; border-image: url(/arte/fondi/incavo-oro.png) 4 / .4rem repeat; background-clip: padding-box; }
+.capo > .px[src*="-40"] { background-image: url(/arte/fondi/nicchia-40.png); background-size: 4rem; }
+.eroe > .px, .schedina > .px, .mostro .volto .px, .numeri > li > b > .px, .catalogo .px, .voci-regole .px[src*="-40"] { background: url(/arte/fondi/nicchia-40.png) 50% 50% / 4rem; }
+
+.guida { display: flex; flex-direction: column; gap: .7rem; }
+.capo { display: flex; gap: .6rem; align-items: center; }
+.capo > div { min-width: 0; flex: 1; }
+.tappa { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .3rem .5rem; align-items: start; padding-top: .6rem; background: url(/arte/fondi/rigo-carta.png) 0 0 / 1.6rem repeat-x; }
+.tappa > .segno { grid-row: span 2; margin-top: -.3rem; }
+.tappa.fatta h3 { color: var(--carta-7); text-decoration: line-through; text-decoration-thickness: .1rem; }
+.tappa > :not(.segno) { grid-column: 2; }
+.tappa .filo { text-align: left; }
+.resto { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.resto output { font: 4.3rem/3.4rem "Jacquard 24", serif; color: var(--sangue); min-width: 2.4rem; display: flex; justify-content: center; }
+.azioni { display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.azioni .tasto { justify-content: flex-start; }
+.numeri > li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0 .5rem; padding: .6rem 0 .5rem; background: url(/arte/fondi/rigo-carta.png) 0 0 / 1.6rem repeat-x; }
+.numeri > li:first-child { background: none; padding-top: 0; }
+.numeri > li > b { font: var(--voce); color: var(--sangue); grid-row: span 9; }
+.numeri > li > :not(b) { grid-column: 2; }
+.numeri > li > :not(b) + :not(b) { margin-top: .3rem; }
+.numeri > li.volti { grid-template-columns: 4rem minmax(0, 1fr); }
+
+.scontro { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .3rem; align-items: start; }
+.scontro > .px { margin-top: 1.6rem; }
+.scontro > div { display: flex; flex-direction: column; align-items: center; gap: .2rem; min-width: 0; }
+.scontro .dadi { font: 4.3rem/3.4rem "Jacquard 24", serif; color: var(--sangue); }
+.esito { font: var(--gotico); color: var(--sangue); }
+
+.mostro { position: relative; display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .2rem .5rem; padding: .5rem 0; background: url(/arte/fondi/rigo.png) 0 0 / 1.6rem repeat-x; }
+.mostro:first-child { background: none; padding-top: 0; }
+.mostro > .volto { grid-row: span 3; }
+.valori { display: flex; flex-wrap: wrap; gap: 0 .6rem; color: var(--tenue); }
+.valori b { font: var(--secco); color: var(--testo); }
+.carta .valori, .carta .valori span { color: var(--inchiostro-2); }
+.carta .valori b { color: var(--sangue); }
+
+.tabellone { position: relative; margin: 0 auto; }
+.tabellone canvas { display: block; image-rendering: pixelated; width: 100%; height: 100%; }
+.tabellone button {
+  position: absolute; background: none; border: 0; font: var(--secco); color: var(--osso-14); display: flex; align-items: flex-start; justify-content: flex-start; padding: .3rem 0 0 .3rem;
+  text-shadow: .1rem 0 0 var(--nero), -.1rem 0 0 var(--nero), 0 .1rem 0 var(--nero), 0 -.1rem 0 var(--nero), .1rem .1rem 0 var(--nero);
+}
+.tabellone button.pieno { color: var(--ferro-5); }
+.tabellone button.si { box-shadow: inset 0 0 0 .1rem var(--nero), inset 0 0 0 .2rem var(--oro-13); animation: chiama 1s steps(1) infinite; }
+.tabellone button.preso { box-shadow: inset 0 0 0 .1rem var(--nero), inset 0 0 0 .3rem var(--gelo-12); }
+@keyframes chiama { 50% { box-shadow: inset 0 0 0 .1rem var(--nero), inset 0 0 0 .2rem var(--oro-8); } }
+
+.copione li + li { margin-top: .3rem; }
+.diario li { padding: .2rem 0; }
+.diario li.passo-turno { color: var(--oro-13); font: var(--secco); padding: .6rem 0 .1rem; margin-top: .2rem; background: url(/arte/fondi/rigo.png) 0 0 / 1.6rem repeat-x; }
+.diario .male { color: var(--rosso-13); } .diario .bene { color: var(--verde-13); } .diario .oro { color: var(--oro-14); }
+
+.elenco li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .5rem; align-items: center; padding: .5rem 0 .3rem; background: url(/arte/fondi/rigo.png) 0 0 / 1.6rem repeat-x; }
+.elenco li:first-child { background: none; padding-top: 0; }
+.elenco small { color: var(--tenue); display: block; }
+.elenco .riga { justify-content: flex-end; }
+.elenco strong.riga { justify-content: flex-start; }
+.catalogo { display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr)); }
+.catalogo button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .2rem; padding: 0 0 .1rem; background: none; border: .4rem solid transparent; border-image: url(/arte/fondi/incavo.png) 4 fill / .4rem repeat; image-rendering: pixelated; font: var(--corpo); line-height: 1.1rem; color: var(--testo); }
+.catalogo button[aria-pressed="true"], .catalogo button:hover:not(:disabled) { border-image-source: url(/arte/fondi/incavo-oro.png); }
+.linguette { display: flex; flex-wrap: wrap; gap: .2rem; }
+.piede { display: flex; gap: .4rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.preparazione, .citta { width: min(50rem, round(down, 100%, .2rem)); margin-left: max(0rem, round(down, (100% - 50rem) / 2, .1rem)); padding: .6rem .5rem; display: flex; flex-direction: column; gap: .7rem; }
+.tappe { display: flex; gap: .2rem; flex-wrap: wrap; }
+.schede { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); align-items: start; }
+.schedina { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .5rem; align-items: start; }
+.schedina > div { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.striscia { padding: .4rem .7rem; font: var(--secco); background: var(--rosso-4); color: var(--osso-15); display: flex; gap: .5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border-block: .1rem solid var(--rosso-8); }
+.striscia.nuova { background: var(--gelo-3); border-color: var(--gelo-8); }
+.voci-regole h3 { margin-bottom: .2rem; }
+.voci-regole li { padding: .7rem 0 .4rem; background: url(/arte/fondi/rigo.png) 0 0 / 1.6rem repeat-x; }
+.ritiro { display: flex; align-items: center; gap: .4rem; }
+.ritiro > :nth-last-child(2) { flex: 1; min-width: 0; }
+.giocatori { display: flex; align-items: center; gap: .2rem; }
+.giocatori > span:first-child { flex: 1; font: var(--secco); }
+.lato .scelta > div:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+.tinta-oro { color: var(--oro-13); font: var(--secco); }
+
+[data-forma~="stretto"] {
+  .strumenti { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .largo-mappa { margin-inline: -.9rem; }
+  .colonne > .lato:not(.aperto) { display: none; }
+  .testata h1 { font: var(--secco); line-height: 1.5rem; }
+  .eroe .nome { font: var(--corpo); line-height: 1.1rem; }
+  .esito { font: var(--voce); }
+  .tappa > .azioni { grid-column: 1 / -1; }
+  .carta { margin: 0 -.3rem; }
+  .solo-largo { display: none !important; }
+  .compagnia { grid-auto-flow: column; grid-auto-columns: minmax(0, 5.8rem); justify-content: center; }
+  .compagnia:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 5.8rem)); }
+  /* Una riga se le parole ci stanno intere, altrimenti due. */
+  .tappe { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); }
+  .tappe .tasto, .scelta .tasto { min-width: 0; padding-inline: 0; }
+  .scelta > div:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .azioni { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Telefono di traverso: poche righe, quindi eroi e linguette si appiattiscono e la guida resta in vista. */
+[data-forma~="basso"] {
+  .eroe { flex-direction: row; justify-content: center; gap: .4rem; padding: 0; }
+  .eroe > .px, .eroe .pedina { display: none; }
+  .eroe > .riga { flex-wrap: nowrap; }
+  .compagnia { grid-auto-columns: minmax(0, 1fr); }
+  .compagnia:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .colonne { gap: .4rem; padding-block: .4rem; }
+  .linguetta { flex-direction: row; gap: .3rem; min-height: 2.3rem; }
+  .strumenti .conto { position: static; margin-left: -.6rem; align-self: flex-start; }
+  .testata h1, .testata .dove small { line-height: 1.1rem; }
+}
+[data-forma~="piccolo"] {
+  .azioni { grid-template-columns: minmax(0, 1fr); }
+  .scontro > .px { display: none; }
+}
+[data-forma~="largo"] {
+  .solo-stretto { display: none; }
+  .carta h1 { font: var(--gotico); }
+  .colonne { grid-template-columns: 11.6rem minmax(0, 1fr) 17.8rem; align-items: start; }
+  .colonne > .lato { position: sticky; top: .6rem; max-height: calc(100dvh - 4.4rem); overflow-y: auto; }
+  .colonne > .guida-colonna { position: static; max-height: none; overflow: visible; }
+  .eroe { display: grid; grid-template-columns: 4rem minmax(0, 1fr); justify-items: start; align-content: start; gap: .1rem .4rem; }
+  .eroe > .px { grid-row: span 3; }
+  .eroe .segni .fila { display: flex; max-width: 3.9rem; }
+  .eroe .punti { flex-direction: column; gap: .2rem; }
+  .eroe .punti .segni { gap: .3rem; align-items: flex-start; }
+  .eroe .punti .segni::before { display: none; }
+  .linguetta:not(.sempre) { display: none; }
+  .strumenti { justify-content: center; }
+  .strumenti button.sempre { flex: 0 1 auto; flex-direction: row; gap: .5rem; min-width: 10rem; min-height: 2.3rem; }
+  .citta .compagnia { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+}
+[data-forma~="ampio"] .colonne { grid-template-columns: 13rem minmax(0, 1fr) 23rem; width: min(86rem, round(down, 100%, .2rem)); margin-left: max(0rem, round(down, (100% - 86rem) / 2, .1rem)); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media print { .strumenti, .testata { display: none; } }

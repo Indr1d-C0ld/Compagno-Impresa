@@ -1,0 +1,12 @@
+[
+  {"id":"goblin","nome":"Goblin","mv":10,"ad":2,"dd":1,"bp":1,"mp":1,"stile":"mischia"},
+  {"id":"scheletro","nome":"Scheletro","mv":6,"ad":2,"dd":2,"bp":1,"mp":0,"stile":"mischia","nonMorto":true},
+  {"id":"zombie","nome":"Zombie","mv":5,"ad":2,"dd":3,"bp":1,"mp":0,"stile":"mischia","nonMorto":true},
+  {"id":"orco","nome":"Orco","mv":8,"ad":3,"dd":2,"bp":1,"mp":2,"stile":"mischia"},
+  {"id":"abominio","nome":"Abominio","mv":6,"ad":3,"dd":3,"bp":2,"mp":3,"stile":"mischia"},
+  {"id":"mummia","nome":"Mummia","mv":4,"ad":3,"dd":4,"bp":2,"mp":0,"stile":"mischia","nonMorto":true},
+  {"id":"guerriero","nome":"Guerriero del Terrore","mv":7,"ad":4,"dd":4,"bp":3,"mp":3,"stile":"mischia"},
+  {"id":"gargoyle","nome":"Gargoyle","mv":6,"ad":4,"dd":5,"bp":3,"mp":4,"stile":"mischia"},
+  {"id":"stregone","nome":"Stregone del Terrore","mv":8,"ad":2,"dd":3,"bp":3,"mp":5,"stile":"magia","incantesimi":3,"confermare":true,"nota":"Valori di comodo: usate quelli della carta."},
+  {"id":"astrale","nome":"Cacciatore Astrale","mv":8,"ad":4,"dd":4,"bp":4,"mp":4,"stile":"mischia","nota":"I suoi teschi non feriscono: ogni teschio non parato distrugge un artefatto dell'eroe colpito. Senza più artefatti in gioco, svanisce."}
+]

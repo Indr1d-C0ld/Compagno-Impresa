@@ -1,0 +1,30 @@
+{
+  "mazzo": [
+    {"eroi":1,"base":8,"perStanza":2},{"eroi":2,"base":11,"perStanza":3},{"eroi":3,"base":12,"perStanza":2},
+    {"eroi":4,"base":13,"perStanza":3},{"eroi":5,"base":14,"perStanza":2},{"eroi":6,"base":15,"perStanza":3}
+  ],
+  "piani": [
+    ["Pietrificare la regina degli elfi","Radunare un esercito di mostri","Uccidere l'albero della vita"],
+    ["Sacrificare la principessa del regno","Evocare un signore dei demoni dall'abisso","Diffondere una terribile peste di follia"],
+    ["Assassinare l'erede del re","Rubare l'anima del re","Allagare le miniere dei nani"],
+    ["Maledire il regno con una peste di rospi velenosi","Provocare un terremoto devastante","Trasformare in goblin gli abitanti del regno"],
+    ["Distruggere la mente del re dei nani","Far piovere fuoco sul regno","Risvegliare un drago del terrore"],
+    ["Provocare un'inondazione devastante","Polverizzare il castello del re","Risvegliare un esercito di non morti"]
+  ],
+  "ricompense": [
+    {"da":1,"a":3,"tipo":"equipaggiamento","testo":"Ogni eroe sceglie gratis un oggetto dal mazzo equipaggiamento."},
+    {"da":4,"a":4,"tipo":"mente","testo":"Ogni eroe riceve 300 monete e tira un dado: con 6, +1 al massimo dei Punti Mente per sempre."},
+    {"da":5,"a":5,"tipo":"corpo","testo":"Ogni eroe riceve 300 monete e tira un dado: con 6, +1 al massimo dei Punti Corpo per sempre."},
+    {"da":6,"a":6,"tipo":"abilita","testo":"Ogni eroe sceglie: impara gratis un'abilità a sua scelta, oppure riceve un artefatto a caso. Se i mazzi mancano, ritirate."}
+  ],
+  "difficolta": [
+    {"fama":2,"testo":"Tutti i mostri: +1 dado difesa."},
+    {"fama":3,"testo":"Tutti i mostri: +1 dado attacco."},
+    {"fama":4,"testo":"Trappole che attaccano: +1 dado attacco."},
+    {"fama":5,"testo":"Tutti i mostri: +1 Punto Corpo."},
+    {"fama":6,"testo":"Contate un eroe in più per il mazzo, il tabellone e il numero di mostri sulle carte."},
+    {"fama":7,"testo":"Il Signore del Male arriva con un secondo Signore pescato a caso: vanno sconfitti entrambi."}
+  ],
+  "costiAbilita": [500, 1000, 1500],
+  "emporio": {"compra": 1000, "vende": 500}
+}
